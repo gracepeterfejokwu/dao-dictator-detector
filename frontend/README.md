@@ -1,16 +1,56 @@
-# React + Vite
+# DAO Watch — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This directory contains the React and Vite frontend for DAO Watch, a Stellar governance analytics dashboard.
 
-Currently, two official plugins are available:
+For the full project overview, architecture, monitored contract details, screenshots, and analytics methodology, see the [root README](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requirements
 
-## React Compiler
+- Node.js
+- npm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation
 
-## Expanding the ESLint configuration
+From this directory, install the dependencies:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+## Development
+
+Start the local development server:
+
+```bash
+npm run dev
+```
+
+## Production Build
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+The generated files are placed in `dist/`.
+
+## Application Components
+
+- `src/App.jsx` — Main dashboard and governance analytics interface.
+- `src/StellarPanel.jsx` — Stellar Testnet connectivity and Soroban contract inspection panel.
+- `src/App.css` — Dashboard component styles.
+- `src/index.css` — Global styles.
+- `src/main.jsx` — Application entry point.
+
+## Public Assets
+
+The `public/` directory contains the dashboard screenshots and application icons.
+
+## Data Sources
+
+The governance analytics dashboard reads proposal data from the Tansu Soroban contract on Stellar Mainnet.
+
+The separate network inspection panel connects to Stellar Testnet. It does not supply the Mainnet governance analytics.
+
+See the root README for contract details, observed findings, and data limitations.
