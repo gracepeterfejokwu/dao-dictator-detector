@@ -8,6 +8,12 @@ It connects to a deployed Soroban governance contract on Stellar Mainnet, retrie
 
 The goal is to make governance concentration more visible while clearly distinguishing proposal activity from voting power and overall governance control.
 
+## Live Demo
+
+**[Open DAO Watch](https://dao-dictator-detector.vercel.app/)**
+
+DAO Watch is deployed on Vercel and connected to live governance data from the Tansu Soroban contract on Stellar Mainnet.
+
 ## Screenshots
 
 ### Overview
@@ -227,17 +233,17 @@ The production build is generated in the frontend `dist/` directory.
 
 ## Deployment
 
-The frontend can be deployed using Vercel.
+The frontend is deployed on Vercel.
 
-For a Vercel deployment:
+Production configuration:
 
-1. Import the GitHub repository into Vercel.
-2. Set the project root directory to `frontend`.
-3. Configure the build command as `npm run build`.
-4. Configure the output directory as `dist`.
-5. Deploy the application.
-
-Add the confirmed live deployment URL here once deployment has been completed and verified.
+| Setting | Value |
+|---|---|
+| Framework | Vite |
+| Root directory | `frontend` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Production URL | https://dao-dictator-detector.vercel.app |
 
 ## Roadmap
 
