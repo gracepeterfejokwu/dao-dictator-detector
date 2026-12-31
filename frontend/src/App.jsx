@@ -7,7 +7,7 @@ import { analyzeGovernance } from "./services/analytics";
 
 function shortAddress(address = "") {
   if (address.length <= 16) return address;
-  return `${address.slice(0, 8)}...${address.slice(-6)}`;
+return address.slice(0, 8) + "..." + address.slice(-6);
 }
 
 function normalizeStatus(status) {
@@ -313,8 +313,9 @@ function App() {
                     </div>
 
                     <div className="panel-footnote">
-                      Share of recorded proposals submitted by each address.
-                      This does not measure voting power or votes cast.
+                      This shows which wallets submit proposals and how often.
+                      Being able to submit a proposal does not mean a wallet
+                      has voting power or can control the DAO's decisions.
                     </div>
                   </div>
 
@@ -334,6 +335,11 @@ function App() {
                       {analysis.proposerHHI.toLocaleString()}
                       <span>/10,000</span>
                     </div>
+
+                    <p className="risk-description">
+                      This score measures who submits proposals, not who has
+                      the power to approve or reject them.
+                    </p>
 
                     <div className="risk-label">
                       {risk} concentration
@@ -362,9 +368,11 @@ function App() {
                       <strong>IMPORTANT LIMITATION</strong>
 
                       <span>
-                        Proposal-origin concentration is not proof of
-                        dictatorship, malicious conduct, voting control, or
-                        control over execution. Review voting records,
+                        This score only measures how concentrated proposal
+                        submissions are. It does not show who has voting
+                        power, who controls votes, or who can execute
+                        decisions. Submitting proposals and having voting
+                        power are two different things. Review voting records,
                         permissions, and governance rules before drawing
                         conclusions.
                       </span>
@@ -479,7 +487,8 @@ function App() {
 
                 <p className="section-description">
                   Addresses are grouped by the number of proposals they
-                  submitted in the monitored project.
+                  submitted in the monitored project. This does not tell us
+                  how much voting power each address has.
                 </p>
 
                 {proposerRows.map((proposer, index) => (
@@ -549,9 +558,11 @@ function App() {
               </p>
 
               <p className="section-description">
-                This dashboard currently measures proposal-submitter
-                concentration. It does not calculate voter concentration,
-                voting-power distribution, or delegation relationships.
+                This dashboard measures how concentrated proposal submissions
+                are. It does not calculate voter concentration, voting-power
+                distribution, or delegation relationships. A wallet submitting
+                many proposals does not automatically mean it has more voting
+                power or control over the DAO.
               </p>
             </section>
 
