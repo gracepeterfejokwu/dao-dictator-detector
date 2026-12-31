@@ -1,3 +1,4 @@
+
 # DAO Watch — Dictator Detector
 
 **Governance transparency for everyone.**
@@ -40,7 +41,7 @@ DAO Watch provides a dashboard for examining proposal-submitter distribution and
 
 - Live proposal data retrieval from a deployed Tansu Soroban contract.
 - Proposal-submitter distribution analysis.
-- Proposal-origin Herfindahl-Hirschman Index (HHI).
+- Proposal-Origin Herfindahl-Hirschman Index (HHI).
 - Top proposer identification.
 - Proposal status summaries.
 - Recent proposal feed.
@@ -91,13 +92,13 @@ The current dashboard analyzes 24 proposal records returned by the Tansu contrac
 | Approved proposals | 23 |
 | Cancelled proposals | 1 |
 | Top proposer's proposal share | 100% |
-| Proposal-origin HHI | 10,000 |
+| Proposal-Origin HHI | 10,000 |
 
 All 24 returned proposal records were submitted by the same address.
 
-### Understanding the HHI
+### Understanding the Proposal-Origin HHI
 
-The Herfindahl-Hirschman Index is calculated by summing the squared percentage shares of each participant.
+The Herfindahl-Hirschman Index (HHI) is calculated by summing the squared percentage shares of each participant.
 
 For proposal-origin concentration:
 
@@ -109,11 +110,15 @@ When one address accounts for 100% of recorded proposal submissions:
 
 This indicates complete concentration of proposal origin within the returned dataset.
 
-### Important interpretation
+**Important:** This score measures who submits proposals, not who has the power to approve or reject them.
+
+### Important Interpretation
 
 These results measure **proposal-submitter concentration only**.
 
 They do not prove dictatorship, malicious conduct, voting control, or control over proposal execution.
+
+Submitting proposals and holding voting power are different things. An address that submits many proposals does not automatically have more voting power or control over governance decisions.
 
 A broader governance assessment would require additional information about voting power, voter participation, delegation, permissions, and execution rules.
 
@@ -136,7 +141,7 @@ DAO Watch uses two separate Stellar network connections.
 
 The dashboard retrieves proposal records from the deployed Tansu governance contract on Stellar Mainnet.
 
-These records power the proposal feed, proposer distribution, status summaries, and proposal-origin concentration calculations.
+These records power the proposal feed, proposer distribution, status summaries, and Proposal-Origin HHI calculations.
 
 ### Stellar Testnet — Contract Inspection
 
@@ -270,3 +275,4 @@ The project is not a security audit or certification.
 **Built for the Stellar ecosystem.**
 
 **POWER SHOULD BE TRANSPARENT.**
+    
